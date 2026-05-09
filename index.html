@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<title>Rebrowser | Navegador Moderno</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(145deg, #f5f7fe 0%, #eef2ff 100%);
+    overflow:hidden;
+    position:relative;
+}
+
+/* Elementos decorativos suaves */
+.bg-shape-1{
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle, rgba(99,102,241,0.08) 0%, rgba(168,85,247,0.05) 100%);
+    border-radius:50%;
+    top:-200px;
+    right:-150px;
+    pointer-events:none;
+}
+
+.bg-shape-2{
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:radial-gradient(circle, rgba(236,72,153,0.06) 0%, rgba(244,114,182,0.03) 100%);
+    border-radius:50%;
+    bottom:-150px;
+    left:-100px;
+    pointer-events:none;
+}
+
+/* App container */
+.app{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    height:100vh;
+    padding:20px 28px 24px 28px;
+}
+
+/* Topbar clara e elegante */
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-icon{
+    width:44px;
+    height:44px;
+    background:linear-gradient(145deg, #6366f1, #8b5cf6);
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    box-shadow:0 10px 20px -5px rgba(99,102,241,0.3);
+    transition:transform 0.2s;
+}
+
+.logo-icon:hover{
+    transform:scale(1.02);
+}
+
+.logo-text{
+    font-size:28px;
+    font-weight:800;
+    background:linear-gradient(135deg, #4f46e5, #7c3aed);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    letter-spacing:-0.3px;
+}
+
+.logo-badge{
+    font-size:12px;
+    background:#e0e7ff;
+    color:#4f46e5;
+    padding:4px 10px;
+    border-radius:40px;
+    font-weight:600;
+    margin-left:8px;
+}
+
+.menu{
+    display:flex;
+    gap:10px;
+}
+
+.menu button{
+    border:none;
+    padding:10px 20px;
+    border-radius:40px;
+    background:white;
+    color:#1e293b;
+    font-weight:600;
+    font-size:13px;
+    cursor:pointer;
+    transition:all 0.25s;
+    box-shadow:0 2px 6px rgba(0,0,0,0.04);
+    border:1px solid rgba(0,0,0,0.04);
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.menu button:hover{
+    background:#4f46e5;
+    color:white;
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(79,70,229,0.2);
+    border-color:transparent;
+}
+
+/* Search container - estilo branco/glass */
+.search-container{
+    background:white;
+    border-radius:60px;
+    padding:6px 6px 6px 24px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    box-shadow:0 8px 26px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.02);
+    transition:all 0.3s;
+    border:1px solid rgba(99,102,241,0.15);
+}
+
+.search-container:focus-within{
+    box-shadow:0 12px 32px rgba(79,70,229,0.12), 0 0 0 3px rgba(99,102,241,0.2);
+    border-color:#6366f1;
+}
+
+.search-icon{
+    color:#6366f1;
+    font-size:20px;
+    font-weight:500;
+}
+
+.search-input{
+    flex:1;
+    border:none;
+    background:transparent;
+    color:#0f172a;
+    font-size:16px;
+    outline:none;
+    padding:14px 0;
+    font-weight:500;
+}
+
+.search-input::placeholder{
+    color:#94a3b8;
+    font-weight:400;
+}
+
+.search-btn{
+    border:none;
+    background:linear-gradient(145deg, #6366f1, #8b5cf6);
+    color:white;
+    padding:12px 32px;
+    border-radius:50px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    transition:all 0.25s;
+    letter-spacing:0.2px;
+    box-shadow:0 4px 12px rgba(99,102,241,0.35);
+}
+
+.search-btn:hover{
+    transform:scale(1.02);
+    box-shadow:0 8px 22px rgba(99,102,241,0.45);
+    background:linear-gradient(145deg, #4f46e5, #7c3aed);
+}
+
+/* Quick links - estilo moderno claro */
+.quick-links{
+    display:flex;
+    gap:12px;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+.quick-links button{
+    border:none;
+    background:white;
+    color:#1e293b;
+    padding:10px 20px;
+    border-radius:40px;
+    cursor:pointer;
+    transition:all 0.2s;
+    font-size:13px;
+    font-weight:600;
+    box-shadow:0 2px 6px rgba(0,0,0,0.04);
+    border:1px solid #e2e8f0;
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.quick-links button:hover{
+    background:#f8fafc;
+    transform:translateY(-2px);
+    border-color:#cbd5e1;
+    box-shadow:0 6px 14px rgba(0,0,0,0.06);
+    color:#4f46e5;
+}
+
+/* Browser frame elegante */
+.browser{
+    flex:1;
+    margin-top:18px;
+    border-radius:28px;
+    overflow:hidden;
+    background:white;
+    box-shadow:0 20px 35px -12px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.04);
+    transition:all 0.2s;
+}
+
+iframe{
+    width:100%;
+    height:100%;
+    border:none;
+    background:#ffffff;
+    /* Permissões completas para YouTube, downloads, etc */
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; downloads; fullscreen";
+}
+
+/* Bottom bar clara */
+.bottom-bar{
+    margin-top:18px;
+    display:flex;
+    justify-content:center;
+    gap:14px;
+}
+
+.bottom-bar button{
+    width:54px;
+    height:54px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#4f46e5;
+    font-size:22px;
+    cursor:pointer;
+    transition:all 0.2s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.04);
+    border:1px solid #e2e8f0;
+    font-weight:600;
+}
+
+.bottom-bar button:hover{
+    background:#4f46e5;
+    color:white;
+    transform:translateY(-3px);
+    box-shadow:0 12px 22px rgba(79,70,229,0.25);
+    border-color:transparent;
+}
+
+/* Status bar claro */
+.url-status{
+    margin-top:14px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    align-items:center;
+    font-size:12px;
+    color:#475569;
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(10px);
+    border-radius:100px;
+    padding:6px 18px;
+    width:fit-content;
+    margin-left:auto;
+    margin-right:auto;
+    border:1px solid rgba(0,0,0,0.05);
+}
+
+.status-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#10b981;
+    box-shadow:0 0 6px #34d399;
+    animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse{
+    0% { opacity:0.6; transform:scale(0.85);}
+    100% { opacity:1; transform:scale(1.1);}
+}
+
+.loading-toast{
+    position:fixed;
+    bottom:100px;
+    right:25px;
+    background:white;
+    backdrop-filter:blur(16px);
+    padding:10px 22px;
+    border-radius:50px;
+    color:#1e293b;
+    font-size:13px;
+    font-weight:500;
+    z-index:1000;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.2s;
+    box-shadow:0 8px 24px rgba(0,0,0,0.12);
+    border:1px solid rgba(99,102,241,0.2);
+}
+
+.download-toast{
+    position:fixed;
+    bottom:20px;
+    left:25px;
+    background:#4f46e5;
+    color:white;
+    padding:10px 20px;
+    border-radius:50px;
+    font-size:12px;
+    font-weight:500;
+    z-index:1000;
+    opacity:0;
+    transition:opacity 0.3s;
+    box-shadow:0 6px 18px rgba(79,70,229,0.3);
+    pointer-events:none;
+}
+
+/* Responsivo */
+@media(max-width:750px){
+    .app{
+        padding:16px;
+    }
+    .topbar{
+        flex-direction:column;
+        align-items:stretch;
+    }
+    .logo{
+        justify-content:center;
+    }
+    .menu{
+        justify-content:center;
+    }
+    .search-container{
+        flex-direction:row;
+        padding:6px 12px 6px 20px;
+    }
+    .search-btn{
+        padding:10px 20px;
+    }
+    .quick-links{
+        justify-content:center;
+    }
+}
+
+@media(max-width:550px){
+    .search-container{
+        flex-direction:column;
+        border-radius:36px;
+        padding:16px;
+    }
+    .search-btn{
+        width:100%;
+    }
+    .search-input{
+        width:100%;
+        text-align:center;
+    }
+    .logo-text{
+        font-size:24px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg-shape-1"></div>
+<div class="bg-shape-2"></div>
+
+<div class="app">
+
+    <div class="topbar">
+        <div class="logo">
+            <div class="logo-icon">🔍</div>
+            <div class="logo-text">
+                Rebrowser
+                <span class="logo-badge">Beta</span>
+            </div>
+        </div>
+        <div class="menu">
+            <button onclick="goHome()">🏠 Home</button>
+            <button onclick="reloadPage()">🔄 Recarregar</button>
+            <button onclick="clearSearch()">🗑️ Limpar</button>
+            <button onclick="newSession()">✨ Nova Sessão</button>
+        </div>
+    </div>
+
+    <div class="search-container">
+        <span class="search-icon">🔎</span>
+        <input 
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Pesquisar ou digitar URL... (YouTube, downloads, tudo liberado)"
+            autocomplete="off">
+        <button class="search-btn" onclick="searchWeb()">
+            Buscar
+        </button>
+    </div>
+
+    <div class="quick-links">
+        <button onclick="quickNavigate('YouTube')">▶️ YouTube</button>
+        <button onclick="quickNavigate('Google Drive')">📁 Downloads</button>
+        <button onclick="quickNavigate('GitHub')">🐙 GitHub</button>
+        <button onclick="quickNavigate('ChatGPT')">🤖 ChatGPT</button>
+        <button onclick="quickNavigate('Pinterest')">🖼️ Imagens</button>
+        <button onclick="quickNavigate('Spotify')">🎵 Música</button>
+        <button onclick="quickNavigate('X')">🐦 X</button>
+        <button onclick="quickNavigate('Wikipedia')">📚 Wiki</button>
+    </div>
+
+    <div class="browser">
+        <iframe 
+            id="browserFrame"
+            src="https://www.google.com/webhp?igu=1"
+            title="Rebrowser - Web Moderno"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; downloads; fullscreen"
+            sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-top-navigation allow-downloads allow-popups-to-escape-sandbox allow-presentation"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="bottom-bar">
+        <button onclick="goBack()" title="Voltar">◀</button>
+        <button onclick="goForward()" title="Avançar">▶</button>
+        <button onclick="reloadPage()" title="Atualizar">⟳</button>
+        <button onclick="goHome()" title="Início">🏠</button>
+    </div>
+    
+    <div class="url-status" id="urlStatus">
+        <span class="status-dot"></span>
+        <span id="currentDomain">✨ Rebrowser pronto | YouTube + Downloads ativos</span>
+    </div>
+</div>
+
+<div id="loadingToast" class="loading-toast">🌐 Carregando página...</div>
+<div id="downloadToast" class="download-toast">📥 Downloads permitidos neste navegador</div>
+
+<script>
+// Elementos
+const searchInput = document.getElementById("searchInput");
+const browserFrame = document.getElementById("browserFrame");
+const currentDomainSpan = document.getElementById("currentDomain");
+const loadingToast = document.getElementById("loadingToast");
+const downloadToast = document.getElementById("downloadToast");
+
+// Histórico customizado
+let navigationStack = [];
+let currentStackIndex = -1;
+let loadTimeout = null;
+
+// Feedback loading
+function showLoading(show = true) {
+    if(show) {
+        loadingToast.style.opacity = "1";
+        if(loadTimeout) clearTimeout(loadTimeout);
+        loadTimeout = setTimeout(() => {
+            loadingToast.style.opacity = "0";
+        }, 1300);
+    } else {
+        loadingToast.style.opacity = "0";
+        if(loadTimeout) clearTimeout(loadTimeout);
+    }
+}
+
+function notifyDownload() {
+    downloadToast.style.opacity = "1";
+    setTimeout(() => {
+        downloadToast.style.opacity = "0";
+    }, 2200);
+}
+
+// Atualizar info domínio
+function updateDomainInfo() {
+    try {
+        let currentSrc = browserFrame.src;
+        if(currentSrc && currentSrc !== "about:blank") {
+            try {
+                let urlObj = new URL(currentSrc);
+                let domain = urlObj.hostname.replace('www.', '');
+                if(domain.includes('youtube')) currentDomainSpan.innerText = "🎬 YouTube ativo - Downloads funcionando";
+                else if(domain.includes('google')) currentDomainSpan.innerText = "🔍 Google - Tudo liberado";
+                else if(domain.includes('github')) currentDomainSpan.innerText = "🐙 GitHub - Downloads OK";
+                else if(domain) currentDomainSpan.innerText = `🌐 ${domain}`;
+                else currentDomainSpan.innerText = "🚀 Navegação completa";
+            } catch(e) {
+                currentDomainSpan.innerText = "✅ Rebrowser ativo";
+            }
+        } else {
+            currentDomainSpan.innerText = "✨ Pronto para navegar";
+        }
+    } catch(e) {
+        currentDomainSpan.innerText = "🎉 Modo avançado";
+    }
+}
+
+// Evento de load do iframe
+browserFrame.addEventListener("load", function() {
+    showLoading(false);
+    updateDomainInfo();
+    notifyDownload(); // lembrete amigável
+    
+    // Tentar salvar no histórico
+    try {
+        let frameDoc = browserFrame.contentWindow?.document;
+        if(frameDoc && frameDoc.location.href && !frameDoc.location.href.startsWith("about:")) {
+            let currentUrl = frameDoc.location.href;
+            if(navigationStack[navigationStack.length-1] !== currentUrl) {
+                if(currentStackIndex < navigationStack.length - 1) {
+                    navigationStack = navigationStack.slice(0, currentStackIndex + 1);
+                }
+                navigationStack.push(currentUrl);
+                currentStackIndex = navigationStack.length - 1;
+            }
+        }
+    } catch(securityErr) {
+        let lastSrc = browserFrame.src;
+        if(lastSrc && navigationStack[navigationStack.length-1] !== lastSrc) {
+            if(currentStackIndex < navigationStack.length - 1) {
+                navigationStack = navigationStack.slice(0, currentStackIndex + 1);
+            }
+            navigationStack.push(lastSrc);
+            currentStackIndex = navigationStack.length - 1;
+        }
+    }
+    updateDomainInfo();
+});
+
+browserFrame.addEventListener("error", function() {
+    showLoading(false);
+    currentDomainSpan.innerText = "⚠️ Erro, mas recursos continuam ativos";
+});
+
+// Função de busca com detecção de URL
+function searchWeb() {
+    let query = searchInput.value.trim();
+    if(query === "") return;
+    
+    showLoading(true);
+    
+    let isUrl = false;
+    let processedUrl = "";
+    
+    const urlPattern = /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/i;
+    const simpleDomain = /^([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*$/i;
+    
+    if(urlPattern.test(query)) {
+        isUrl = true;
+        if(!query.startsWith("http://") && !query.startsWith("https://")) {
+            processedUrl = "https://" + query;
+        } else {
+            processedUrl = query;
+        }
+    } 
+    else if(simpleDomain.test(query) && !query.includes(" ")) {
+        isUrl = true;
+        processedUrl = "https://" + query;
+    }
+    
+    let finalUrl;
+    if(isUrl) {
+        finalUrl = processedUrl;
+    } else {
+        finalUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}&igu=1`;
+    }
+    
+    browserFrame.src = finalUrl;
+    updateDomainInfo();
+    setTimeout(() => notifyDownload(), 600);
+}
+
+// Navegação rápida com sites específicos
+function quickNavigate(site) {
+    const sitesMap = {
+        "YouTube": "https://www.youtube.com",
+        "Google Drive": "https://drive.google.com",
+        "GitHub": "https://github.com",
+        "ChatGPT": "https://chat.openai.com",
+        "Pinterest": "https://pinterest.com",
+        "Spotify": "https://open.spotify.com",
+        "X": "https://twitter.com",
+        "Wikipedia": "https://www.wikipedia.org",
+        "Downloads": "https://www.google.com/search?q=download+test"
+    };
+    
+    if(sitesMap[site]) {
+        browserFrame.src = sitesMap[site];
+        showLoading(true);
+        updateDomainInfo();
+        notifyDownload();
+        searchInput.value = site;
+    } else {
+        searchInput.value = site;
+        searchWeb();
+    }
+}
+
+function goHome() {
+    showLoading(true);
+    browserFrame.src = "https://www.google.com/webhp?igu=1";
+    updateDomainInfo();
+    setTimeout(() => updateDomainInfo(), 200);
+}
+
+function reloadPage() {
+    showLoading(true);
+    let current = browserFrame.src;
+    if(current) browserFrame.src = current;
+    else browserFrame.src = "https://www.google.com/webhp?igu=1";
+    updateDomainInfo();
+}
+
+function clearSearch() {
+    searchInput.value = "";
+    searchInput.focus();
+}
+
+function goBack() {
+    try {
+        if(browserFrame.contentWindow && browserFrame.contentWindow.history) {
+            browserFrame.contentWindow.history.back();
+            showLoading(true);
+            setTimeout(() => updateDomainInfo(), 400);
+            return;
+        }
+    } catch(e) {}
+    
+    if(navigationStack.length > 0 && currentStackIndex > 0) {
+        currentStackIndex--;
+        let prevUrl = navigationStack[currentStackIndex];
+        if(prevUrl) {
+            browserFrame.src = prevUrl;
+            showLoading(true);
+            updateDomainInfo();
+        }
+    } else {
+        currentDomainSpan.innerText = "Sem histórico anterior";
+        setTimeout(() => updateDomainInfo(), 800);
+    }
+}
+
+function goForward() {
+    try {
+        if(browserFrame.contentWindow && browserFrame.contentWindow.history) {
+            browserFrame.contentWindow.history.forward();
+            showLoading(true);
+            setTimeout(() => updateDomainInfo(), 400);
+            return;
+        }
+    } catch(e) {}
+    
+    if(navigationStack.length > 0 && currentStackIndex < navigationStack.length - 1) {
+        currentStackIndex++;
+        let nextUrl = navigationStack[currentStackIndex];
+        if(nextUrl) {
+            browserFrame.src = nextUrl;
+            showLoading(true);
+            updateDomainInfo();
+        }
+    } else {
+        currentDomainSpan.innerText = "Sem avanço disponível";
+        setTimeout(() => updateDomainInfo(), 700);
+    }
+}
+
+function newSession() {
+    navigationStack = [];
+    currentStackIndex = -1;
+    browserFrame.src = "https://www.google.com/webhp?igu=1";
+    searchInput.value = "";
+    showLoading(true);
+    updateDomainInfo();
+    currentDomainSpan.innerText = "Nova sessão - Downloads OK";
+    setTimeout(() => {
+        updateDomainInfo();
+        notifyDownload();
+    }, 500);
+}
+
+// Evento de tecla Enter
+searchInput.addEventListener("keypress", function(e) {
+    if(e.key === "Enter") {
+        e.preventDefault();
+        searchWeb();
+    }
+});
+
+// Atalhos de teclado
+document.addEventListener("keydown", function(e) {
+    if((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+    }
+    if(e.key === 'Escape') searchInput.blur();
+    if((e.ctrlKey || e.metaKey) && e.key === 'r') {
+        e.preventDefault();
+        reloadPage();
+    }
+});
+
+// Monitoramento de src para atualização
+let lastSrc = browserFrame.src;
+setInterval(() => {
+    if(browserFrame.src !== lastSrc) {
+        lastSrc = browserFrame.src;
+        updateDomainInfo();
+        showLoading(true);
+        setTimeout(() => showLoading(false), 1000);
+        if(browserFrame.src.includes('youtube') || browserFrame.src.includes('drive') || browserFrame.src.includes('github')) {
+            notifyDownload();
+        }
+    }
+}, 900);
+
+updateDomainInfo();
+
+// Mensagem inicial amigável
+setTimeout(() => {
+    currentDomainSpan.innerText = "🎉 Rebrowser - YouTube + Downloads liberados!";
+    notifyDownload();
+}, 800);
+
+// Suporte para mensagens do iframe (opcional)
+window.addEventListener('message', function(e) {
+    if(e.data && typeof e.data === 'string' && e.data.toLowerCase().includes('download')) {
+        notifyDownload();
+    }
+});
+</script>
+</body>
+</html>
